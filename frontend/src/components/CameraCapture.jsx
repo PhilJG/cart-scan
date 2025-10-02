@@ -1,20 +1,12 @@
 import { useState, useRef, useEffect } from "react";
 import { Camera, RotateCcw, X } from "lucide-react";
 
-interface CameraCaptureProps {
-  onCapture: (imageData: string) => void;
-  onClose: () => void;
-}
-
-const CameraCapture: React.FC<CameraCaptureProps> = ({
-  onCapture,
-  onClose,
-}) => {
-  const [stream, setStream] = useState<MediaStream | null>(null);
-  const [error, setError] = useState<string | null>(null);
+const CameraCapture = ({ onCapture, onClose }) => {
+  const [stream, setStream] = useState(null);
+  const [error, setError] = useState(null);
   const [isCapturing, setIsCapturing] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const videoRef = useRef(null);
+  const canvasRef = useRef(null);
 
   useEffect(() => {
     startCamera();

@@ -1,7 +1,7 @@
 import { ArrowLeft, Receipt, Calendar, DollarSign, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const ReceiptsPage: React.FC = () => {
+const ReceiptsPage = () => {
   return (
     <div className="mobile-container">
       {/* Header */}

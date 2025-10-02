@@ -1,12 +1,12 @@
 import { useState, useRef, useEffect } from "react";
 import { Camera, AlertCircle, CheckCircle } from "lucide-react";
 
-const CameraTest: React.FC = () => {
-  const [status, setStatus] = useState<string>("Checking...");
-  const [error, setError] = useState<string | null>(null);
-  const [isHttps, setIsHttps] = useState<boolean>(false);
-  const [hasGetUserMedia, setHasGetUserMedia] = useState<boolean>(false);
-  const [cameraList, setCameraList] = useState<MediaDeviceInfo[]>([]);
+const CameraTest = () => {
+  const [status, setStatus] = useState("Checking...");
+  const [error, setError] = useState(null);
+  const [isHttps, setIsHttps] = useState(false);
+  const [hasGetUserMedia, setHasGetUserMedia] = useState(false);
+  const [cameraList, setCameraList] = useState([]);
 
   useEffect(() => {
     checkEnvironment();

@@ -8,7 +8,14 @@ export default defineConfig({
   server: {
     host: "0.0.0.0", // Allow external connections (for mobile testing)
     port: 3000,
-    https: true, // Enable HTTPS for camera access on mobile
+    https: true, // Re-enable HTTPS for mobile
+    proxy: {
+      "/api": {
+        target: "http://10.0.0.177:5000",
+        changeOrigin: true,
+        secure: false,
+      },
+    },
   },
   build: {
     outDir: "dist",

@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const AnalyticsPage: React.FC = () => {
+const AnalyticsPage = () => {
   return (
     <div className="mobile-container">
       {/* Header */}
